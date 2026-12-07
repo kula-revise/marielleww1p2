@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 2 workshop: social factors and the causes of conflict</title>
+<style>
+:root{--navy:#131C31;--navy-2:#1A2440;--navy-3:#27324D;--pink:#FF4D94;--pink-deep:#D81B6A;--pink-hover:#B81459;--cream:#F2EFE8;--paper:#FAF7EF;--white:#FFFFFF;--blue:#33587A;--blue-deep:#2E5675;--blue-tint:#E8EEF4;--green:#3BA060;--green-text:#237645;--green-tint:#E6F3EA;--amber:#E0A52A;--amber-text:#8A5E08;--amber-tint:#FBF1DA;--hi:#EED296;--line:#DDD8CC;--muted:#566074}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--navy);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+textarea,input[type=text]{font:16px/1.6 Georgia,"Times New Roman",serif;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--white);color:var(--navy)}
+textarea:focus,input:focus{outline:none;border-color:var(--blue)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:30px;letter-spacing:-.01em}
+h2{font-size:24px}
+h3{font-size:18px}
+p{margin:0 0 .8em}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px}
+.top .ttl{font-weight:700;letter-spacing:.02em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--navy-3);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.chip .n{color:var(--hi)}
+.chip.fire .n{color:var(--pink)}
+.chip.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.18)}}
+.layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 52px)}
+.rail{background:var(--navy-2);color:#cfd6e6;padding:18px 12px;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
+.rail .grp{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#8f9bb6;margin:14px 10px 6px}
+.rail button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;padding:8px 10px;border-radius:8px;font-size:15px}
+.rail button:hover{background:var(--navy-3)}
+.rail button.on{background:var(--pink);color:#fff;font-weight:700}
+.rail .dot{width:22px;height:22px;border-radius:50%;border:2px solid #56627f;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.rail button.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.rail button.locked{opacity:.45;cursor:not-allowed}
+.main{padding:26px 34px 60px;max-width:1300px;width:100%}
+.qstrip{background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;gap:16px;align-items:flex-start}
+.qstrip .lab{background:var(--pink);border-radius:6px;padding:2px 9px;font-weight:700;font-size:13px;white-space:nowrap;margin-top:2px}
+.qstrip .q{font-family:Georgia,serif;font-size:17px}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.subtabs span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:var(--muted)}
+.subtabs span.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.subtabs span.ok{background:var(--green-tint);color:var(--green-text);border-color:#bfe0ca}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.paper{background:var(--paper)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.label{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--blue);margin-bottom:6px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700}
+.btn:hover{background:var(--pink-hover)}
+.btn:disabled{background:#c9c3b8;cursor:not-allowed}
+.btn.ghost{background:var(--white);color:var(--navy);border:1.5px solid var(--navy)}
+.btn.ghost:hover{background:var(--blue-tint)}
+.btn.sm{padding:7px 13px;font-size:14px}
+.nextrow{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.gatehint{color:var(--muted);font-size:14px;flex:1;text-align:right}
+.opt{display:block;width:100%;text-align:left;background:var(--white);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 9px}
+.opt:hover{border-color:var(--blue)}
+.opt.picked{border-color:var(--blue);background:var(--blue-tint)}
+.opt.right{border-color:var(--green);background:var(--green-tint)}
+.opt.wrong{border-color:var(--amber);background:var(--amber-tint)}
+.opt.missed{border:2px dashed var(--green)}
+.opt:disabled{cursor:default}
+.note{background:var(--blue-tint);border-left:4px solid var(--blue);border-radius:8px;padding:11px 14px;margin:10px 0}
+.note.ok{background:var(--green-tint);border-color:var(--green)}
+.note.fix{background:var(--amber-tint);border-color:var(--amber)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--white);border:1.5px solid var(--line);border-radius:8px;padding:6px 11px;font-size:14px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg button.right{background:var(--green);color:#fff;border-color:var(--green)}
+.seg button.wrong{background:var(--amber);color:#fff;border-color:var(--amber)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
+.tag.w{background:#e9e1f6;color:#4e3a7a}
+.tag.j{background:#fde3ec;color:#9b1c4b}
+.tag.s{background:var(--green-tint);color:var(--green-text)}
+.tag.o{background:var(--blue-tint);color:var(--blue-deep)}
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:12px;padding:9px 14px;margin-bottom:12px}
+.timer .clock{font-variant-numeric:tabular-nums;font-size:26px;font-weight:800;letter-spacing:.04em;min-width:86px}
+.timer button{background:var(--navy-3);color:#fff;border:0;border-radius:7px;padding:5px 10px;font-size:14px}
+.timer button.on{background:var(--pink)}
+.timer .bar{flex:1;min-width:50px;height:8px;background:var(--navy-3);border-radius:4px;overflow:hidden}
+.timer .bar i{display:block;height:100%;background:var(--hi);width:0}
+.timer.end{animation:flash 1s 3}
+@keyframes flash{50%{background:var(--pink)}}
+.wc{font-size:14px;color:var(--muted);margin-top:6px}
+.wc b{color:var(--navy)}
+.qz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+.sw{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;background:var(--navy);color:var(--hi);border-radius:8px;padding:3px 12px;min-width:76px;text-align:center}
+.sw.fast{color:#7fe0a0}
+.speed{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:8px;background:var(--blue-tint);color:var(--blue-deep)}
+.qz-q{font-size:19px;font-weight:600;margin-bottom:14px}
+.fc-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fc{perspective:800px;height:150px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px}
+.fc .f{background:var(--navy);color:#fff;font-weight:600}
+.fc .b{background:var(--green-tint);border:1.5px solid var(--green);transform:rotateY(180deg)}
+.fact{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--white)}
+.fact.ok{border-color:var(--green);background:var(--green-tint)}
+.fact.bad{border-color:var(--amber);background:var(--amber-tint)}
+.fact .txt{margin-bottom:8px}
+.scale{display:flex;flex-direction:column;align-items:center;padding:10px 0 4px}
+.beam{width:300px;height:10px;background:var(--navy);border-radius:5px;position:relative;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.pan{position:absolute;top:10px;width:110px;text-align:center}
+.pan .bowl{height:46px;border-radius:0 0 60px 60px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:20px}
+.pan.l{left:-30px}.pan.r{right:-30px}
+.pan.l .bowl{background:var(--green)}.pan.r .bowl{background:var(--blue)}
+.pan .cap{font-size:12px;font-weight:700;margin-top:4px}
+.post{width:10px;height:90px;background:var(--navy);margin-top:68px}
+.base{width:120px;height:10px;background:var(--navy);border-radius:5px}
+.slrow{display:grid;grid-template-columns:1.2fr 1.4fr 0;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.slrow input{width:100%}
+.slrow .v{font-weight:700;color:var(--blue);margin-left:6px}
+.plan-row{display:grid;grid-template-columns:40px 1.4fr 2.4fr 120px 100px;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:var(--white)}
+.st{font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;text-align:center}
+.st.ready{background:var(--green-tint);color:var(--green-text)}
+.st.prog{background:var(--amber-tint);color:var(--amber-text)}
+.st.none{background:#eee;color:var(--muted)}
+.rank{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--white)}
+.rank .num{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.rank .nm{flex:1;font-weight:600}
+.rank.off{opacity:.5}
+.rank.off .num{background:#aaa}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.chk input{margin-top:5px;width:18px;height:18px;flex:none}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.ladder div{border:1.5px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14px}
+.ladder div.hit{border-color:var(--green);background:var(--green-tint)}
+.fb{background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px;margin-top:14px}
+.fb h3{color:var(--hi)}
+.fitem{display:flex;gap:10px;align-items:flex-start;margin:7px 0;font-size:15px}
+.fitem .t{font-size:12px;font-weight:800;border-radius:5px;padding:2px 7px;flex:none;margin-top:2px}
+.fitem .t.ok{background:var(--green);color:#fff}
+.fitem .t.fix{background:var(--amber);color:var(--navy)}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;opacity:0;transition:all .35s;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.25);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.start{max-width:900px;margin:40px auto}
+.essay{font-family:Georgia,serif;white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.side{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.side ul{margin:6px 0 0;padding-left:18px}
+.side li{margin-bottom:5px}
+.wgrid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+.persp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--white)}
+.persp .who{font-weight:700}
+.stats{display:flex;gap:14px;flex-wrap:wrap}
+.stat{background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;min-width:150px}
+.stat b{display:block;font-size:30px;color:var(--hi)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="ttl" id="ttl" title="">Paper 2, Section B: social factors and the causes of conflict</div>
+  <span class="chip" id="cPts" title="Points">★ <span class="n" id="nPts">0</span> pts</span>
+  <span class="chip fire" id="cStr" title="Current streak">🔥 streak <span class="n" id="nStr">0</span></span>
+  <span class="chip" title="Best streak">best <span class="n" id="nBest">0</span></span>
+</div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<script>
+"use strict";
+/* ============ CONTENT PACK ============ */
+var KEY="ibh28-p2-conflict-social-factors-v3";
+var QA="Explain how a military outcome led to peace. Use one example from the thematic study in your response.";
+var QB="To what extent have social factors been a cause of conflict? Use the First World War to support your response.";
+
+var FK=["N","R","E","P","M"];
+var FACTORS={
+ N:{name:"Nationalism",social:true},
+ R:{name:"Ideas of race, struggle and war",social:true},
+ E:{name:"Economic rivalry",social:false},
+ P:{name:"Political decisions and alliances",social:false},
+ M:{name:"Military planning",social:false}
+};
+var WARS={W:{name:"First World War",region:"Europe",cls:"w"}};
+
+var FACTS=[
+ {id:"W1",war:"W",f:"N",t:"Gavrilo Princip, a Bosnian Serb armed by the Serbian nationalist Black Hand, killed Archduke Franz Ferdinand in Sarajevo on 28 June 1914.",s:"Serbian nationalism inside Austria-Hungary's empire provided the spark for war."},
+ {id:"W2",war:"W",f:"N",t:"Russia's Pan-Slavism led it to see itself as the protector of Serbia and the Slav peoples.",s:"Nationalism tied a Great Power to a small Balkan state, so a local crisis could become a European war."},
+ {id:"W3",war:"W",f:"N",t:"French resentment at losing Alsace-Lorraine to Germany in 1871 kept hostility between the two countries alive.",s:"Nationalism kept an old grievance alive for over forty years."},
+ {id:"W12",war:"W",f:"N",t:"Austria-Hungary's leaders saw Serbian nationalism as a threat to the survival of their empire of many peoples.",s:"Fear of nationalism pushed Austria-Hungary to crush Serbia rather than compromise."},
+ {id:"W4",war:"W",f:"R",t:"Social Darwinism taught many Europeans that nations were locked in a struggle for survival, so war could seem natural, even healthy.",s:"Ideas about struggle made war seem acceptable to leaders and the public."},
+ {id:"W5",war:"W",f:"R",t:"Military values were celebrated in schools, parades and the press, and Kaiser Wilhelm II often appeared in uniform.",s:"Militarism was part of everyday culture, so war was seen as a test of national worth."},
+ {id:"W13",war:"W",f:"R",t:"Writers and politicians in several countries described a coming war as a struggle between races, such as Germans and Slavs.",s:"Ideas of race made conflict seem inevitable, and even a duty."},
+ {id:"W6",war:"W",f:"E",t:"By 1914 Germany produced more steel than Britain, and the two competed for markets and colonies.",s:"Economic rivalry raised fear and suspicion between the powers."},
+ {id:"W14",war:"W",f:"E",t:"Germany, united only in 1871, gained far fewer colonies than Britain and France, which fed German resentment of their empires.",s:"Competition for empire and resources set Germany against Britain and France."},
+ {id:"W15",war:"W",f:"E",t:"Russia's fast-growing industry and new railways made German leaders fear that Russia would soon be too strong to beat.",s:"Fear of a rival's economic growth encouraged the idea of war sooner rather than later."},
+ {id:"W7",war:"W",f:"P",t:"The Moroccan crises of 1905–06 and 1911 pushed Britain and France closer together against Germany.",s:"Diplomatic clashes hardened Europe into two rival blocs."},
+ {id:"W8",war:"W",f:"P",t:"In early July 1914 Germany gave Austria-Hungary its 'blank cheque': a promise of support against Serbia.",s:"A political decision turned a Balkan murder into a crisis between the Great Powers."},
+ {id:"W9",war:"W",f:"P",t:"Britain declared war on 4 August 1914 after Germany invaded Belgium, whose neutrality Britain had guaranteed in 1839.",s:"Treaty commitments and alliances spread the war."},
+ {id:"W10",war:"W",f:"M",t:"Under the Schlieffen Plan, war with Russia also meant attacking France through Belgium, so Russia's general mobilisation on 30 July left little time for talks.",s:"Military plans rewarded striking first and squeezed out diplomacy."},
+ {id:"W11",war:"W",f:"M",t:"After Britain launched HMS Dreadnought in 1906, Britain and Germany raced to build battleships, and British crowds demanded more with the slogan 'We want eight and we won't wait'.",s:"The arms race was military, but the public enthusiasm for it shows a social side too."},
+ {id:"W16",war:"W",f:"M",t:"In 1913 France lengthened military service to three years, and Russia approved a large army expansion due to be complete by 1917.",s:"The land arms race made German generals argue that war was better sooner than later."}
+];
+var FMAP={};FACTS.forEach(function(f){FMAP[f.id]=f;});
+var BANK=(function(){var g={};FK.forEach(function(k){g[k]=FACTS.filter(function(f){return f.f===k;});});var out=[],order=["N","E","R","P","M"],i=0;
+ while(out.length<FACTS.length){var k=order[i%order.length];if(g[k].length)out.push(g[k].shift());i++;if(i>200)break;}
+ var a=out.splice(5,1)[0];out.splice(9,0,a);return out;})();
+
+var TS={
+ N:[{t:"Nationalism was the most important cause of the First World War, because it turned a murder in Sarajevo into a matter of national honour that no Great Power would back down from.",n:"how nationalism in Serbia, Austria-Hungary and Russia made compromise impossible in July 1914."},
+    {t:"Nationalism provided the spark for war in 1914, but on its own it could only have caused a local Balkan war.",n:"why a Balkan crisis needed other factors to become a European war."},
+    {t:"Nationalism made war more likely, but mainly because leaders used it to justify decisions taken for political and strategic reasons.",n:"examples of leaders using nationalism, and what their real reasons were."}],
+ R:[{t:"Ideas that war was natural and that nations were locked in a struggle for survival made war seem acceptable, even desirable, to Europe's leaders and peoples.",n:"how Social Darwinism and militarist culture shaped attitudes before 1914."},
+    {t:"Ideas about struggle and race created a climate for war, but they explain why people accepted war rather than why it began in August 1914.",n:"what actually triggered the war, and why these ideas could not have done it alone."},
+    {t:"Militarist values in society were a cause of war because they gave military leaders great influence over the decisions of 1914.",n:"the link between militarist culture and the power of the generals."}],
+ E:[{t:"Economic rivalry was a more important cause of the war than social factors, because competition for markets and colonies set the Great Powers against each other.",n:"how economic competition shaped the rivalry between Germany, Britain and France."},
+    {t:"Economic rivalry raised tension before 1914, but it was a weaker cause than nationalism, since Britain and Germany were also major trading partners.",n:"why economic rivalry alone did not lead to war."},
+    {t:"Economic and social factors worked together: German fears of Russia's growth fed a nationalist belief that war was better sooner than later.",n:"the link between economic fears and nationalist ideas."}],
+ P:[{t:"Political decisions turned social tensions into war: without the blank cheque and the alliance system, nationalism alone would not have produced a European war.",n:"how decisions in July 1914 turned tension into war."},
+    {t:"The alliance system was a more important cause of the war than social factors, because it spread a Balkan crisis across Europe.",n:"how each alliance pulled another power into the war."},
+    {t:"Political decisions in 1914 were themselves shaped by social pressures, as leaders feared looking weak in front of nationalist public opinion.",n:"how public opinion limited what leaders could do."}],
+ M:[{t:"Military planning was a more important cause of the war than social factors, because the Schlieffen Plan and mobilisation timetables left no time for diplomacy.",n:"how military plans forced the pace of the July Crisis."},
+    {t:"Military plans explain how the war began rather than why: they were tools of policy, not causes in themselves.",n:"that the plans served political aims."},
+    {t:"Militarism was a social as well as a military force, because the arms race was driven by public enthusiasm as well as by generals.",n:"the public side of the arms race, such as the naval race in Britain."}]
+};
+var THESES=[
+ "Social factors, especially nationalism and ideas of struggle between nations, were the most important cause of the First World War, because they made leaders and peoples see war as necessary and compromise as dishonourable.",
+ "Social factors created the conditions for the First World War, but political decisions and military planning did more to turn tension into war in 1914, so social factors were important but not decisive.",
+ "Social factors were the main long-term cause of the First World War, but the short-term causes in July 1914 were political and military decisions."
+];
+var POSITIONS=[
+ {id:"most",h:"Social factors were the most important cause",d:"Nationalism and ideas of struggle made war seem right and made compromise impossible. Other factors only worked through them."},
+ {id:"cond",h:"Social factors mattered, but were not decisive",d:"They created the atmosphere for war, but political decisions and military plans turned tension into war."},
+ {id:"vary",h:"Long term versus short term",d:"Social factors were the main long-term cause, but other factors explain why war came in 1914."}
+];
+var PERSP=[
+ {id:"fischer",war:"W",who:"Fritz Fischer (1961)",sum:"Germany's leaders carried the main responsibility. They wanted to expand German power, and pressures inside German society pushed them towards war.",lean:"Political and economic aims, with social pressures at home"},
+ {id:"clark",war:"W",who:"Christopher Clark, The Sleepwalkers (2012)",sum:"No single country was to blame. Leaders in several capitals made choices during the July Crisis without seeing where they would lead.",lean:"Political decisions"},
+ {id:"macmillan",war:"W",who:"Margaret MacMillan, The War That Ended Peace (2013)",sum:"Nationalism and militarism made war thinkable across Europe, but war was not inevitable. It came from decisions made by a small number of leaders.",lean:"Social factors and political decisions together"}
+];
+
+/* quizzes: [question, [options], correctIndex, note] */
+var QZ={
+ warm:[
+  ["When did Germany launch its spring offensive on the Western Front?",["21 March 1918","8 August 1918","29 September 1918","3 November 1918"],0,"It gained ground fast but used up Germany's best troops. 8 August was Amiens."],
+  ["Which battle did Ludendorff call 'the black day of the German army'?",["The Second Battle of the Marne","Passchendaele","Amiens","The Somme"],2,"Amiens began on 8 August 1918. The Second Marne, in July, was also a German setback, but this was the day Ludendorff named."],
+  ["What name is given to the Allied attacks from August to November 1918?",["The Nivelle Offensive","The Hundred Days Offensive","Operation Michael","The Brusilov Offensive"],1,"Operation Michael was Germany's spring offensive. Nivelle (1917) and Brusilov (1916) came earlier."],
+  ["Why did fresh American troops matter so much in 1918?",["They arrived in large numbers just as German reserves of men ran out","They brought the first tanks to the Western Front that autumn","They allowed Russia to rejoin the war against Germany","They led the attack that captured Berlin in November"],0,"The US declared war in April 1917. By 1918 its soldiers were reaching France in large numbers, while Germany had no reserves left."],
+  ["What did Ludendorff tell Germany's leaders on 29 September 1918?",["That a new attack in Flanders could still win the war","That the army could hold the Hindenburg Line until spring","That the war could not be won and an armistice must be sought","That Germany should first make peace with Britain alone"],2,"His admission marked the moment Germany's military leaders gave up hope of victory."],
+  ["Which of Germany's allies was the first to sign an armistice?",["Austria-Hungary","Bulgaria","The Ottoman Empire"],1,"Bulgaria signed on 29 September, the Ottoman Empire on 30 October and Austria-Hungary on 3 November 1918."],
+  ["What happened in Germany on 9 November 1918?",["The armistice was signed with the Allies","The Kaiser's abdication was announced and a republic proclaimed","Ludendorff resigned as the army's commander","German delegates accepted the Treaty of Versailles"],1,"Ludendorff had resigned on 26 October. The armistice came two days later, on 11 November."],
+  ["Where was the armistice signed?",["In the Hall of Mirrors at Versailles","At German army headquarters in Spa","In a railway carriage near Compiègne","At the French Foreign Ministry in Paris"],2,"The Treaty of Versailles was later signed in the Hall of Mirrors. Spa was the German headquarters."],
+  ["At what time did the fighting stop on 11 November 1918?",["5 a.m.","11 a.m.","Midday","Midnight"],1,"The armistice was signed at about 5 a.m. and came into force at 11 a.m."],
+  ["When was the Treaty of Versailles signed?",["18 January 1919","11 November 1918","28 June 1919","10 January 1920"],2,"The peace conference opened in January 1919, and the treaty came into force in January 1920."],
+  ["What limit did the Treaty of Versailles set on the German army?",["50,000 men","100,000 men","250,000 men","500,000 men"],1,"Conscription was also banned, and Germany was not allowed tanks or an air force."],
+  ["What did Article 231 of the Treaty of Versailles state?",["That Germany would pay 132 billion gold marks","That the Rhineland would be demilitarised","That Germany accepted responsibility for the loss and damage of the war","That Germany could never unite with Austria"],2,"This is the 'war guilt' clause. The reparations total was set separately, in 1921."],
+  ["Why did many Germans refuse to accept that their army had been defeated?",["German troops were still on foreign soil when the fighting stopped","Allied troops had not yet crossed into Belgium by November","The German navy had won the Battle of Jutland in 1916","Russia had rejoined the war on Germany's side in 1918"],0,"With no invasion of Germany, the defeat seemed hard to believe. This fed the later 'stab in the back' myth."]
+ ],
+ eval:[
+  ["Why did the assassination at Sarajevo lead to a European war rather than a local Balkan one?",
+   ["Germany's blank cheque encouraged Austria-Hungary to risk war with Serbia's protector, Russia","Serbia rejected every demand in the ultimatum, so Austria-Hungary had no option but to fight","Britain had promised to defend Serbia, so any attack on it drew in the whole Entente","Franz Ferdinand was admired across Europe, so his murder outraged all the Great Powers"],0,
+   "Serbia in fact accepted most of the ultimatum, and Britain had no promise to Serbia. The blank cheque let a local crisis draw in Russia, and through the alliances, the other powers."],
+  ["Which statement best shows a social factor and a political factor working together in July 1914?",
+   ["The Schlieffen Plan meant Germany had to strike at France through Belgium within days","Pan-Slav opinion in Russia made it politically dangerous for its leaders to abandon Serbia","Germany's steel output overtook Britain's, which alarmed British industry and its politicians","The Triple Alliance bound Italy to join Germany in any war against France or Russia"],1,
+   "Pan-Slavism (social) shaped a decision by Russia's government (political). The Schlieffen Plan is military, steel output is economic, and Italy stayed neutral in 1914."],
+  ["Which is the strongest argument that nationalism was a long-term rather than a short-term cause?",
+   ["Serbian nationalists fired the shots in Sarajevo, so nationalism started the July Crisis","Nationalism faded after 1871 and only returned with the assassination in 1914","French anger over Alsace-Lorraine shaped alliances for decades but did not trigger the crisis","Nationalist crowds cheered in Berlin and Paris in August 1914, showing support for war"],2,
+   "The first and last options point to short-term or effect evidence. The second is false. French revanchism worked over decades, which is what makes a cause long-term."],
+  ["A student argues that the naval race made war between Britain and Germany inevitable. Which evidence most challenges this?",
+   ["British crowds demanded more battleships in 1909 with the slogan 'We want eight'","Tirpitz's Navy Laws aimed to build a fleet that could threaten British supremacy","Germany launched its own dreadnought battleships within a few years of 1906","By 1912 Germany had in effect lost the naval race, and relations with Britain eased after it"],3,
+   "The other three support the student. Germany's falling back in the naval race, and calmer Anglo-German relations in 1912 to 1914, suggest it did not make war inevitable."],
+  ["What is the main difference between Fritz Fischer's and Christopher Clark's views?",
+   ["Fischer puts responsibility mainly on German aims; Clark spreads it across several governments","Fischer blames economic rivalry above all; Clark blames Balkan nationalism above all","Fischer sees the war as an accident; Clark argues that it was planned for years in advance","Fischer focuses on Russia's role in July 1914; Clark focuses on Britain's naval policy"],0,
+   "Fischer stresses German aims and responsibility. Clark argues that leaders in many capitals made choices without seeing where they led."],
+  ["Britain had no binding alliance with France. What best explains why it entered the war?",
+   ["The Triple Entente legally required Britain to fight once France was attacked","Britain feared Russia would win alone and then dominate Europe after the war","Germany broke a treaty on Belgium that Britain had signed, and threatened the Channel coast","British public opinion demanded revenge for German support for the Boers"],2,
+   "The Entente was an understanding, not a binding alliance. The invasion of Belgium gave Britain both a legal reason and a security reason."],
+  ["Social Darwinism did not trigger the war. How can it still support the argument that social factors mattered?",
+   ["It explains why Austria-Hungary chose 23 July to send its ultimatum to Serbia","It made leaders readier to accept war as a test of national strength when the crisis came","It proves that every Great Power had planned the war years before 1914","It led directly to the Schlieffen Plan's decision to march through Belgium"],1,
+   "The other options claim far too much. Social Darwinism shaped attitudes, which made war easier to accept when a crisis came."],
+  ["German leaders feared that Russia's army expansion, due to finish by 1917, would make Russia too strong. Which judgement does this best support?",
+   ["Russia planned to attack Germany as soon as its programme was complete","Social factors mattered little, since German leaders acted only on public opinion","Germany's alliance with Austria-Hungary had broken down by the summer of 1914","Military and economic calculations made some German leaders prefer war sooner than later"],3,
+   "The fact is about timing and strength, so it supports a military and economic judgement. Nothing in it shows a Russian plan of attack."],
+  ["Which is the weakest argument that political decisions mattered more than social factors?",
+   ["Germany chose to give Austria-Hungary unconditional support in early July","Leaders in every capital were free to ignore public opinion completely","Austria-Hungary wrote an ultimatum that it expected Serbia to reject","Russia chose general mobilisation on 30 July rather than a partial one"],1,
+   "This is the weakest, because nationalist public opinion limited what leaders felt able to do. The other three are real decisions that drove the crisis."],
+  ["Why might the alliance system be called a condition for war rather than a cause of it?",
+   ["The alliances were secret, so no government knew which side others would take","The alliances were only formed after the assassination in June 1914","It shaped how a crisis would spread, but earlier crises such as Morocco did not end in war","Every member had to declare war automatically within hours of an attack on an ally"],2,
+   "The alliances were well known, formed long before 1914, and not automatic: Italy stayed out. They existed during earlier crises that ended peacefully, so on their own they did not cause war."]
+ ],
+ cls:[
+  ["Serbian nationalism",["Social factor","Not a social factor"],0,"Nationalism is about identity and belonging, so it is a social factor."],
+  ["The alliance system",["Social factor","Not a social factor"],1,"Alliances are political: agreements between governments."],
+  ["Social Darwinism",["Social factor","Not a social factor"],0,"It is a set of ideas held across society, so it counts as social."],
+  ["Germany's growing steel industry",["Social factor","Not a social factor"],1,"This is economic."],
+  ["Pan-Slavism",["Social factor","Not a social factor"],0,"Shared identity among Slav peoples is a social factor."],
+  ["Mobilisation timetables",["Social factor","Not a social factor"],1,"These are military plans."],
+  ["The belief that some races were fit to rule others",["Social factor","Not a social factor"],0,"Ideas about race are social factors."],
+  ["The Anglo-German naval race",["Social factor","Not a social factor"],1,"It is mainly military. But British crowds demanded more battleships, so it had a social side. Overlaps like this are useful in an essay."],
+  ["French desire for revenge for the defeat of 1871",["Social factor","Not a social factor"],0,"A shared sense of grievance is a social factor."],
+  ["The Moroccan crises",["Social factor","Not a social factor"],1,"These were diplomatic clashes: political factors. Newspapers in each country stirred up public anger, which was a social effect."]
+ ],
+ views:[
+  ["Which historian gives most weight to social factors?",["Margaret MacMillan","Christopher Clark","Fritz Fischer"],0,"MacMillan stresses nationalism and militarism, though she says leaders' choices still mattered."],
+  ["Which historian would most help an argument that political decisions mattered more than social factors?",["Christopher Clark","Margaret MacMillan","Fritz Fischer"],0,"Clark focuses on the choices leaders made in July 1914. Fischer also stresses decisions, but mainly German aims, which links to economic and social pressures."]
+ ],
+ rec:[
+  ["What was Germany's aggressive world policy under Kaiser Wilhelm II called?",["Weltpolitik","Realpolitik","Mitteleuropa"],0,"Mitteleuropa was a later idea of German economic control of Central Europe. Weltpolitik aimed to make Germany a world power with an empire and a navy."],
+  ["Which German admiral led the expansion of the German navy?",["Tirpitz","Moltke","Schlieffen"],0,"His Navy Laws from 1898 challenged British naval supremacy."],
+  ["In which year was the Triple Entente completed?",["1907","1894","1904"],0,"1894 was the Franco-Russian alliance and 1904 the Entente Cordiale."],
+  ["When did Austria-Hungary declare war on Serbia?",["28 July 1914","28 June 1914","4 August 1914"],0,"Exactly one month after the assassination."],
+  ["When did Austria-Hungary annex Bosnia?",["1908","1878","1912"],0,"The annexation angered Serbia and Russia."],
+  ["Which treaty of 1839 guaranteed Belgian neutrality?",["The Treaty of London","The Treaty of Paris","The Treaty of Berlin"],0,"Germany's invasion of Belgium brought Britain into the war."],
+  ["What did Russia order on 30 July 1914?",["General mobilisation","An attack on Austria-Hungary","Peace talks with Germany"],0,"Germany treated it as a step towards war."],
+  ["What was the slogan of the British public's demand for more battleships in 1909?",["'We want eight and we won't wait'","'Home by Christmas'","'Your country needs you'"],0,"It shows public enthusiasm driving the naval race."],
+  ["Who was the Chief of the German General Staff in 1914?",["Helmuth von Moltke the Younger","Alfred von Tirpitz","Erich Ludendorff"],0,"He believed war with Russia was better sooner than later."],
+  ["What does 'revanchism' mean in France before 1914?",["The wish for revenge on Germany and the return of Alsace-Lorraine","The wish to rebuild French power through a larger overseas empire","The wish to keep France out of alliances with other powers"],0,"It kept Franco-German hostility alive."]
+ ]
+};
+
+var BAND_A=[["1","You name a relevant example."],["2","You describe the example."],["3","You explain part of how the example answers the question."],["4","You explain fully and clearly how the example answers the question."]];
+var BAND_B=[
+ ["1–3","Claims with little support. Examples are vague or off the point, and there is no clear judgement."],
+ ["4–6","Mostly tells the story. Examples are only partly relevant, there are very few links between them, and any judgement is not backed up."],
+ ["7–9","Mostly description, with some analysis. Examples are mostly relevant, links between them are on the surface, and the judgement only partly fits the essay."],
+ ["10–12","Mostly analysis. Examples are relevant and support the argument, some links between them help the argument, and the judgement fits the analysis."],
+ ["13–15","Analysis throughout. Examples are relevant, specific and used well, links between them are well developed and built into the argument, and the judgement is reasoned and fits the analysis."]
+];
+
+/* ============ STATE ============ */
+var S={step:-1,sub:0,pts:0,streak:0,best:0,done:{},qz:{},a:{o:"",l:"",p:"",ans:"",chk:[]},bank:{},w:{W:{},J:{},conn:""},pos:"",counter:"",one:"",eip:"",thesis:{pick:-1,own:""},order:FK.slice(),on:{N:true,R:true,E:true,P:true,M:false},rows:{},wr:{},chk:[]};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k];}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+load();
+
+/* ============ HELPERS ============ */
+function el(tag,attrs,kids){var e=document.createElement(tag);attrs=attrs||{};for(var k in attrs){var v=attrs[k];if(v===undefined||v===null||v===false)continue;if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;else if(k==="class")e.className=v;else if(k.indexOf("on")===0&&typeof v==="function")e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}
+ (kids||[]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c);});return e;}
+function words(t){t=(t||"").trim();return t?t.split(/\s+/).length:0;}
+var toastT;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},2200);}
+function hud(){document.getElementById("nPts").textContent=S.pts;document.getElementById("nStr").textContent=S.streak;document.getElementById("nBest").textContent=S.best;}
+function bump(id){var c=document.getElementById(id);c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump");}
+function addPts(n){S.pts+=n;hud();bump("cPts");save();}
+function hit(){S.streak++;if(S.streak>S.best)S.best=S.streak;addPts(10+Math.min(S.streak,10));bump("cStr");
+ if(S.streak%5===0){confetti(90);toast("🔥 "+S.streak+" in a row!");}}
+function miss(){if(S.streak>=3)toast("Streak reset. Go again.");S.streak=0;hud();save();}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* confetti */
+var cv=document.getElementById("confetti"),cx=cv.getContext("2d"),parts=[],raf=null;
+function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;}addEventListener("resize",sizeCv);sizeCv();
+function confetti(n){var cols=["#FF4D94","#EED296","#3BA060","#33587A","#E0A52A","#FFFFFF"];for(var i=0;i<(n||120);i++)parts.push({x:innerWidth*(.2+.6*Math.random()),y:-20-Math.random()*innerHeight*.3,vx:(Math.random()-.5)*6,vy:2+Math.random()*4,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,h:8+Math.random()*8,c:cols[i%cols.length],life:0});
+ if(!raf)raf=requestAnimationFrame(tick);}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){return p.y<cv.height+30&&p.life<400;});
+ parts.forEach(function(p){p.life++;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.99;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore();});
+ raf=parts.length?requestAnimationFrame(tick):null;if(!raf)cx.clearRect(0,0,cv.width,cv.height);}
+
+/* timer */
+var activeTimer=null;
+function timer(defMin){var total=defMin*60,left=total,run=false,iv=null;
+ var clock=el("span",{class:"clock",text:fmt(left)}),bar=el("i"),wrap;
+ function fmt(s){var m=Math.floor(s/60),x=s%60;return m+":"+(x<10?"0":"")+x;}
+ function draw(){clock.textContent=fmt(left);bar.style.width=(100*(1-left/total))+"%";go.textContent=run?"Pause":(left<total?"Resume":"Start");go.className=run?"on":"";}
+ function stop(){run=false;clearInterval(iv);draw();}
+ function tickT(){if(!document.body.contains(wrap)){clearInterval(iv);return;}left--;if(left<=0){left=0;stop();wrap.classList.add("end");toast("⏰ Time! Finish your sentence.");}draw();}
+ var go=el("button",{text:"Start",onclick:function(){if(run)stop();else{if(left<=0)left=total;wrap.classList.remove("end");run=true;iv=setInterval(tickT,1000);draw();}}});
+ var presets=[3,5,8,10,15].map(function(m){return el("button",{text:m+" min",onclick:function(){stop();total=left=m*60;wrap.classList.remove("end");draw();}});});
+ wrap=el("div",{class:"timer"},[el("span",{text:"⏱"}),clock,go,el("button",{text:"Reset",onclick:function(){stop();left=total;wrap.classList.remove("end");draw();}}),el("span",{class:"bar"},[bar])].concat(presets));
+ draw();return wrap;}
+
+/* textarea with word count */
+function writeBox(get,set,rows,target,ph){var ta=el("textarea",{rows:rows||8,placeholder:ph||""});ta.value=get()||"";
+ var wc=el("div",{class:"wc"});function upd(){var n=words(ta.value);wc.innerHTML="<b>"+n+"</b> words"+(target?" · aim for "+target:"");}
+ ta.addEventListener("input",function(){set(ta.value);save();upd();});upd();return el("div",{},[ta,wc]);}
+
+/* ============ QUIZ ENGINE ============ */
+function quiz(key,qs,opts){opts=opts||{};
+ var st=S.qz[key]||(S.qz[key]={i:0,ans:{},missed:[],round:0,order:null,done:false,times:{}});
+ if(!st.times)st.times={};
+ var swIv=null;
+ if(!st.order||st.order.length!==qs.length)st.order=shuffle(qs.map(function(_,i){return i;}));
+ var box=el("div",{class:"card"});
+ function render(){box.innerHTML="";clearInterval(swIv);
+  if(st.done){box.appendChild(summary());return;}
+  var list=st.round===0?st.order:st.missed, pos=st.i;
+  if(pos>=list.length){
+   if(st.round===0&&st.missed.length){st.round=1;st.i=0;st.missed=shuffle(st.missed);save();return render();}
+   if(st.round>0){var still=st.missed.filter(function(q){return st.ans["r"+q]!==true;});if(still.length){st.missed=shuffle(still);st.i=0;save();return render();}}
+   st.done=true;save();confetti(140);toast("✅ Round complete!");if(opts.onDone)opts.onDone();return render();}
+  var qi=list[pos],q=qs[qi];
+  var sw=el("span",{class:"sw",title:"Your time for this question",text:"⏱ 0.0s"}),t0=performance.now();
+  swIv=setInterval(function(){if(!document.body.contains(sw)){clearInterval(swIv);return;}sw.textContent="⏱ "+((performance.now()-t0)/1000).toFixed(1)+"s";},100);
+  box.appendChild(el("div",{class:"qz-head"},[el("span",{class:"label",text:st.round===0?"Question "+(pos+1)+" of "+list.length:"Second chance: "+(pos+1)+" of "+list.length}),el("span",{class:"small muted",text:opts.title||""}),sw]));
+  var pr=el("div",{class:"prog"},[el("i")]);pr.firstChild.style.width=(100*pos/list.length)+"%";box.appendChild(pr);
+  box.appendChild(el("div",{class:"qz-q",text:q[0]}));
+  var oi=shuffle(q[1].map(function(_,i){return i;}));var btns=[];var fb=el("div");
+  oi.forEach(function(i){var b=el("button",{class:"opt",text:q[1][i],onclick:function(){
+    btns.forEach(function(x){x.disabled=true;});
+    clearInterval(swIv);var secs=(performance.now()-t0)/1000;sw.textContent="⏱ "+secs.toFixed(1)+"s";
+    var ok=i===q[2];
+    if(st.round===0)st.times[qi]=Math.round(secs*10)/10;
+    var fast=ok&&secs<5;if(fast){sw.classList.add("fast");addPts(5);}
+    if(ok){b.classList.add("right");hit();}else{b.classList.add("wrong");btns.forEach(function(x){if(x._i===q[2])x.classList.add("missed");});miss();}
+    if(st.round===0){st.ans[qi]=ok;if(!ok)st.missed.push(qi);}else{st.ans["r"+qi]=ok;}
+    save();
+    fb.appendChild(el("div",{class:"note "+(ok?"ok":"fix")},[el("b",{text:ok?"Right. ":"Not quite. The answer is: "+q[1][q[2]]+". "}),q[3],el("span",{class:"speed",text:secs.toFixed(1)+"s"+(fast?" ⚡ speed bonus +5":"")})]));
+    fb.appendChild(el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn",text:"Next question",onclick:function(){st.i++;save();render();}})]));
+   }});b._i=i;btns.push(b);box.appendChild(b);});
+  box.appendChild(fb);}
+ function summary(){var first=st.order.filter(function(i){return st.ans[i]===true;}).length;
+  var w=el("div",{},[el("h3",{text:"Round complete: "+first+" of "+qs.length+" right first time"})]);
+  var tv=st.order.map(function(i){return st.times[i];}).filter(function(x){return typeof x==="number";});
+  if(tv.length===qs.length){var tot=tv.reduce(function(a,b){return a+b;},0),fastest=Math.min.apply(null,tv);
+   S.pb=S.pb||{};var pb=S.pb[key];var isPb=false;
+   if(!st.pbChecked){st.pbChecked=true;if(first===qs.length&&(pb===undefined||tot<pb)){S.pb[key]=Math.round(tot*10)/10;isPb=pb!==undefined;st.newPb=isPb;}save();if(st.newPb){confetti(160);toast("🏆 New personal best!");}}
+   var best=S.pb[key];
+   w.appendChild(el("div",{class:"stats",style:"margin:6px 0 16px"},[
+    el("div",{class:"stat"},[el("b",{text:tot.toFixed(1)+"s"}),"total time"]),
+    el("div",{class:"stat"},[el("b",{text:(tot/tv.length).toFixed(1)+"s"}),"average per question"]),
+    el("div",{class:"stat"},[el("b",{text:fastest.toFixed(1)+"s"}),"fastest answer"]),
+    el("div",{class:"stat"},[el("b",{text:best!==undefined?best.toFixed(1)+"s":"–"}),st.newPb?"🏆 new personal best":"personal best (all right)"])]));
+   if(best===undefined)w.appendChild(el("p",{class:"small muted",text:"Get every question right first time to set a personal best. Play again to beat your time."}));}
+  var missed=st.order.filter(function(i){return st.ans[i]!==true;});
+  if(missed.length){w.appendChild(el("p",{class:"muted",text:"Flashcards for the ones you missed. Click a card to flip it."}));
+   var g=el("div",{class:"fc-wrap"});missed.forEach(function(i){var q=qs[i];var c=el("div",{class:"fc",onclick:function(){c.classList.toggle("flip");}},[el("div",{class:"in"},[el("div",{class:"f",text:q[0]}),el("div",{class:"b",html:"<div><b>"+q[1][q[2]]+"</b><br><span class='small'>"+q[3]+"</span></div>"})])]);g.appendChild(c);});w.appendChild(g);}
+  else w.appendChild(el("p",{class:"note ok",text:"Every one right first time. Brilliant."}));
+  w.appendChild(el("div",{class:"nextrow"},[el("button",{class:"btn ghost sm",text:"Play again: beat your time",onclick:function(){S.qz[key]=null;delete S.qz[key];save();var n=quiz(key,qs,opts);box.replaceWith(n);}}),el("span")]));
+  return w;}
+ render();return box;}
+function qdone(key){return !!(S.qz[key]&&S.qz[key].done);}
+
+/* ============ STEPS ============ */
+function qstrip(lab,q){return el("div",{class:"qstrip"},[el("span",{class:"lab",text:lab}),el("div",{class:"q",text:q})]);}
+function factLine(f){return el("div",{text:f.t});}
+
+function bankPage(lo,hi){
+   var wrap=el("div",{},[el("h2",{text:"Sort the fact bank"}),el("p",{class:"muted",text:"Each fact is evidence. Put it under the factor it shows at work. Every right answer builds your streak."})]);
+   var cnt=el("p",{class:"label"});wrap.appendChild(cnt);
+   function upd(){var n=FACTS.filter(function(f){return S.bank[f.id];}).length;cnt.textContent=n+" of "+FACTS.length+" sorted";}
+   ["W"].forEach(function(w){wrap.appendChild(el("h3",{text:"The causes of the First World War: facts "+(lo+1)+" to "+Math.min(hi,FACTS.length)}));
+    BANK.slice(lo,hi).forEach(function(f){
+     var card=el("div",{class:"fact"}),fb=el("div"),seg=el("div",{class:"seg"});
+     card.appendChild(el("div",{class:"txt",text:f.t}));card.appendChild(seg);card.appendChild(fb);
+     function show(){var a=S.bank[f.id];seg.querySelectorAll("button").forEach(function(b){b.className="";b.disabled=!!a;if(a){if(b._k===f.f)b.className="right";else if(b._k===a)b.className="wrong";}});
+      fb.innerHTML="";if(a){card.className="fact "+(a===f.f?"ok":"bad");
+       fb.appendChild(el("p",{class:"small",style:"margin:8px 0 0",html:(a===f.f?"<b>Right.</b> ":"<b>This belongs under "+FACTORS[f.f].name+".</b> ")+"It shows: "+esc(f.s)}));}}
+     FK.forEach(function(k){var b=el("button",{text:FACTORS[k].name,onclick:function(){if(S.bank[f.id])return;S.bank[f.id]=k;if(k===f.f)hit();else miss();save();show();upd();
+       if(FACTS.every(function(x){return S.bank[x.id];})){confetti(160);toast("🗂️ Fact bank sorted!");refreshNav();}}});b._k=k;seg.appendChild(b);});
+     show();wrap.appendChild(card);});});
+   upd();
+   wrap.appendChild(el("div",{class:"nextrow"},[el("button",{class:"btn ghost sm",text:"Reset all sorting",onclick:function(){S.bank={};save();render();}}),el("span")]));
+   return wrap;}
+var STEPS=[
+/* 0 warm up */
+{t:"Warm up",grp:"Stage 1: plan",subs:[
+ {t:"Quick-fire",r:function(){return el("div",{},[
+   el("h2",{text:"Quick-fire: how the First World War ended"}),
+   el("p",{class:"muted",text:"Answer fast. Every five in a row keeps your streak alive. Any you miss come back for a second chance, then as flashcards."}),
+   quiz("warm",QZ.warm,{title:"The end of the war",onDone:refreshNav})]);},
+  g:function(){return qdone("warm")||"Finish the quick-fire round first.";}},
+ {t:"Round 2: evaluate",r:function(){return el("div",{},[
+   el("h2",{text:"Round 2: weigh the causes"}),
+   el("p",{class:"muted",text:"Harder now. More than one answer may look right. Choose the best one, and read the feedback to see why the others fall short."}),
+   quiz("eval",QZ.eval,{title:"Evaluating the causes",onDone:refreshNav})]);},
+  g:function(){return qdone("eval")||"Finish Round 2 first.";}}
+]},
+/* 1 part a */
+{t:"Part (a)",subs:[
+ {t:"Understand it",r:function(){
+   var b=el("div",{},[qstrip("Part (a) · 4 marks",QA),
+    el("div",{class:"grid2"},[
+     el("div",{class:"card"},[el("span",{class:"label",text:"What the question asks"}),
+      el("p",{html:"<b>A military outcome:</b> what happened on the battlefield that decided the war."}),
+      el("p",{html:"<b>Led to peace:</b> the link. Why did that outcome make one side stop fighting and accept terms?"}),
+      el("p",{html:"<b>Explain:</b> not just what happened, but how one thing caused the next."})]),
+     el("div",{class:"card"},[el("span",{class:"label",text:"Quick check"}),el("p",{text:"Which sentence explains, rather than describes?"}),pick2()])])]);
+   return b;},
+  g:function(){return S.a.pk===2||"Pick the sentence that explains.";}},
+ {t:"Build the chain",r:function(){
+   var facts=["Germany's spring offensive, from 21 March 1918, gained ground but used up its best troops.",
+    "From 8 August 1918, the Battle of Amiens, the Allies attacked again and again in the Hundred Days offensive and pushed the German army back. Ludendorff called 8 August the black day of the German army.",
+    "On 29 September 1918 Ludendorff told Germany's leaders the war could not be won and they must ask for an armistice.",
+    "Germany's allies collapsed: Bulgaria signed an armistice on 29 September, the Ottoman Empire on 30 October and Austria-Hungary on 3 November.",
+    "Sailors mutinied at Kiel in early November, and Kaiser Wilhelm II abdicated on 9 November.",
+    "The armistice was signed at Compiègne and the fighting stopped on 11 November 1918.",
+    "The Treaty of Versailles, signed on 28 June 1919, took territory from Germany, limited its army to 100,000 men and blamed it for the war in Article 231.",
+    "German troops were still on foreign soil at the armistice, so many Germans did not accept that their army had been defeated."];
+   function box(k,h,ph){return el("div",{class:"card"},[el("span",{class:"label",text:h}),writeBox(function(){return S.a[k];},function(v){S.a[k]=v;},4,null,ph)]);}
+   return el("div",{class:"wgrid"},[
+    el("div",{},[el("h2",{text:"Build the chain: outcome → link → peace"}),el("p",{class:"muted",text:"Notes, not sentences. Use the facts on the right."}),
+     box("o","1. The military outcome","What happened on the battlefield in 1918?"),
+     box("l","2. How it led to peace","Why did this make Germany ask for an armistice?"),
+     box("p","3. The peace","What peace followed, and what did it show about the outcome?")]),
+    el("div",{class:"side"},[el("b",{text:"Facts you can use"}),el("ul",{},facts.map(function(f){return el("li",{text:f});})),
+     el("p",{class:"small muted",text:"German troops were still on foreign soil at the armistice. The outcome was decisive enough to end the war, but it was not total."})])]);},
+  g:function(){return (words(S.a.o)>=3&&words(S.a.l)>=3&&words(S.a.p)>=3)||"Add notes to all three links.";}},
+ {t:"Quick write",r:function(){
+   return el("div",{class:"wgrid"},[
+    el("div",{},[qstrip("Part (a)",QA),timer(8),el("h3",{text:"Write your answer"}),
+     writeBox(function(){return S.a.ans;},function(v){S.a.ans=v;},11,"120 to 180 words","Start with the military outcome, then explain how it led to peace."),
+     el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn ghost",text:"I'm done: celebrate",onclick:function(){if(words(S.a.ans)<60){toast("Write a little more first.");return;}confetti(120);addPts(30);toast("✍️ Part (a) written! +30");}})])]),
+    el("div",{class:"side"},[el("b",{text:"Your chain"}),el("p",{class:"small",html:"<b>Outcome:</b> "+esc(S.a.o)+"<br><b>Link:</b> "+esc(S.a.l)+"<br><b>Peace:</b> "+esc(S.a.p)})])]);},
+  g:function(){return words(S.a.ans)>=60||"Write at least 60 words.";}},
+ {t:"Check",r:function(){
+   var items=["I name a clear example: the end of the First World War in 1918.","I describe what happened, with specific detail such as dates and places.","I show how the military outcome led to the armistice.","Every sentence explains how one thing led to the next, and my answer ends with the peace."];
+   S.a.chk=S.a.chk||[];
+   var lad=el("div",{class:"ladder"});
+   function drawL(){lad.innerHTML="";BAND_A.forEach(function(b,i){lad.appendChild(el("div",{class:S.a.chk[i]?"hit":""},[el("b",{text:"Level "+b[0]+": "}),b[1]]));});}
+   var list=el("div",{},items.map(function(t,i){var c=el("input",{type:"checkbox"});c.checked=!!S.a.chk[i];c.addEventListener("change",function(){S.a.chk[i]=c.checked;save();drawL();if(S.a.chk.filter(Boolean).length===4){confetti(80);}});return el("label",{class:"chk"},[c,el("span",{text:t})]);}));
+   drawL();
+   return el("div",{},[el("h2",{text:"Check your Part (a)"}),
+    el("div",{class:"grid2"},[el("div",{class:"card"},[el("span",{class:"label",text:"Reread your answer, then tick what is true"}),list,el("div",{class:"essay small",text:S.a.ans||"(no answer yet)"})]),
+     el("div",{class:"card"},[el("span",{class:"label",text:"The Part (a) markband, in plain words"}),lad,el("p",{class:"small muted",text:"If a box is not ticked yet, go back and fix that sentence now."})])])]);},
+  g:function(){return true;}}
+]},
+/* 2 the question */
+{t:"Part (b): the question",subs:[
+ {t:"Break it down",r:function(){return el("div",{},[qstrip("Part (b) · 15 marks",QB),
+   el("div",{class:"grid2"},[
+    el("div",{class:"card"},[el("span",{class:"label",text:"Key words"}),
+     el("p",{html:"<b>To what extent:</b> weigh it up. How far were social factors a cause? You need a judgement."}),
+     el("p",{html:"<b>Social factors:</b> ideas, identities and divisions in society. For example nationalism, ideology, religion, ethnic divisions, social class and status, and a sense of injustice."}),
+     el("p",{html:"<b>A cause of conflict:</b> why the war began. Not how it was fought."})]),
+    el("div",{class:"card"},[el("span",{class:"label",text:"Your example"}),
+     el("p",{html:"<b>The First World War</b>: you know its causes already."}),
+     el("p",{class:"note",text:"Your essay weighs social factors against the other causes: economic, political and military. To answer 'to what extent', you must show how the factors worked together."})])])]);},
+  g:function(){return true;}},
+ {t:"Social or not?",r:function(){return el("div",{},[el("h2",{text:"Quick-fire: social factor or not?"}),el("p",{class:"muted",text:"Some are tricky. Read the feedback: overlaps make good analysis."}),quiz("cls",QZ.cls,{title:"Social or not?",onDone:refreshNav})]);},
+  g:function(){return qdone("cls")||"Finish the round first.";}}
+]},
+/* 4 fact bank */
+{t:"Fact bank",subs:(function(){var out=[],per=4;for(var lo=0;lo<FACTS.length;lo+=per){(function(lo,hi){out.push({t:"Facts "+(lo+1)+" to "+Math.min(hi,FACTS.length),r:function(){return bankPage(lo,hi);},g:function(){return BANK.slice(lo,hi).every(function(f){return S.bank[f.id];})||"Sort every fact on this page.";}});})(lo,lo+per);}return out;})()},
+/* 5 weigh */
+{t:"Weigh it up",subs:[
+ {t:"The scales",r:function(){
+   var wrap=el("div",{},[el("h2",{text:"Weigh the factors"}),el("p",{class:"muted",text:"How important was each factor in causing the war? Move the sliders and watch the scales."})]);
+   var sc={};sc.W=scale("W");
+   var tbl=el("div",{class:"card"},[el("div",{class:"slrow"},[el("b",{text:"Factor"}),el("b",{text:"How important? (0 to 5)"}),el("span")])]);
+   FK.forEach(function(k){var cells=["W"].map(function(w){if(S.w[w][k]===undefined)S.w[w][k]=2;var r=el("input",{type:"range",min:0,max:5,step:1});r.value=S.w[w][k];var v=el("span",{class:"v",text:r.value});
+     r.addEventListener("input",function(){S.w[w][k]=+r.value;v.textContent=r.value;save();sc[w].upd();});return el("div",{},[r,v]);});
+    tbl.appendChild(el("div",{class:"slrow"},[el("span",{},[el("span",{class:"tag "+(FACTORS[k].social?"s":"o"),text:FACTORS[k].social?"Social":"Other"}),FACTORS[k].name]),cells[0],el("span")]));});
+   wrap.appendChild(el("div",{class:"grid2"},[tbl,el("div",{class:"card"},[el("span",{class:"label",text:"The scales"}),sc.W.el])]));
+   wrap.appendChild(el("div",{class:"card"},[el("span",{class:"label",text:"Link the factors"}),el("p",{text:"Which factor weighed most? How did it work with one of the others? Write one or two sentences."}),
+    writeBox(function(){return S.w.conn;},function(v){S.w.conn=v;},3,null,"Nationalism mattered most because... but it only led to war because...")]));
+   return wrap;},
+  g:function(){return words(S.w.conn)>=8||"Write your sentences linking the factors.";}},
+ {t:"Views of historians",r:function(){
+   return el("div",{class:"grid2"},[el("div",{},[el("h2",{text:"What historians argue"}),el("p",{class:"muted",text:"Use a view in a paragraph where it fits your argument."}),
+     el("div",{},PERSP.map(function(p){return el("div",{class:"persp"},[el("div",{class:"who",text:p.who}),el("p",{class:"small",style:"margin:4px 0",text:p.sum}),el("span",{class:"small muted",text:"Leans towards: "+p.lean})]);}))]),
+    el("div",{},[quiz("views",QZ.views,{title:"Check",onDone:refreshNav})])]);},
+  g:function(){return qdone("views")||"Answer the two questions.";}},
+ {t:"Your position",r:function(){
+   var w=el("div",{},[el("h2",{text:"Take your position"}),el("p",{class:"muted",text:"There is no right answer. Choose the one your scales and evidence support best."})]);
+   var g=el("div",{class:"grid3"});POSITIONS.forEach(function(p){var b=el("button",{class:"opt"+(S.pos===p.id?" picked":""),onclick:function(){S.pos=p.id;save();render();}},[el("b",{text:p.h}),el("div",{class:"small",style:"margin-top:6px",text:p.d})]);g.appendChild(b);});
+   w.appendChild(g);
+   w.appendChild(el("h3",{text:"Your counter-argument",style:"margin-top:18px"}));
+   w.appendChild(el("p",{class:"muted small",text:"Which factor makes the strongest case against your position? You will answer it in your essay."}));
+   var seg=el("div",{class:"seg"});FK.forEach(function(k){seg.appendChild(el("button",{class:S.counter===k?"on":"",text:FACTORS[k].name,onclick:function(){S.counter=k;save();render();}}));});
+   w.appendChild(seg);return w;},
+  g:function(){return (!!S.pos&&!!S.counter)||"Choose a position and a counter-argument.";}}
+]},
+/* 6 quick writes */
+{t:"Essay in a paragraph",subs:[
+ {t:"One sentence",r:function(){return el("div",{},[qstrip("Part (b)",QB),el("h2",{text:"Your whole answer in one sentence"}),
+   el("p",{class:"muted",text:"No more than 35 words. Answer 'to what extent' and give your main reason."}),timer(3),
+   writeBox(function(){return S.one;},function(v){S.one=v;},3,"35 words or fewer"),
+   el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn ghost",text:"Lock it in",onclick:function(){var n=words(S.one);if(n<10){toast("Write your sentence first.");return;}if(n>35){toast("Too long: cut it to 35 words.");return;}confetti(80);addPts(20);toast("🎯 Sharp! +20");}})])]);},
+  g:function(){var n=words(S.one);return (n>=10&&n<=35)||"Write one sentence of 10 to 35 words.";}},
+ {t:"Essay in a paragraph",r:function(){
+   var fbBox=el("div");
+   return el("div",{class:"wgrid"},[el("div",{},[el("h2",{text:"The essay in a paragraph"}),
+     el("p",{class:"muted",text:"Write your whole argument as one paragraph. It is the skeleton of your essay."}),timer(10),
+     writeBox(function(){return S.eip;},function(v){S.eip=v;},12,"150 to 220 words"),
+     el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn",text:"Check my paragraph",onclick:function(){fbBox.innerHTML="";fbBox.appendChild(autoCheck(S.eip,true));var r=checks(S.eip);if(r.w&&r.l&&r.jd&&r.q)confetti(120);addPts(15);}})]),fbBox]),
+    el("div",{class:"side"},[el("b",{text:"A shape to follow"}),el("ul",{},[el("li",{text:"Your judgement: how far social factors caused conflict."}),el("li",{text:"Reason 1, with specific evidence."}),el("li",{text:"Reason 2, with specific evidence, and how it links to reason 1."}),el("li",{text:"The counter-argument: "+(S.counter?FACTORS[S.counter].name:"your chosen factor")+"."}),el("li",{text:"Why your judgement still holds."})]),
+     el("p",{class:"small muted",style:"margin-top:10px",html:"<b>Your sentence:</b> "+esc(S.one)})])]);},
+  g:function(){return words(S.eip)>=100||"Write at least 100 words.";}}
+]},
+/* 7 plan */
+{t:"Plan",subs:[
+ {t:"Thesis",r:function(){
+   var w=el("div",{},[qstrip("Part (b)",QB),el("h2",{text:"Choose your thesis"}),el("p",{class:"muted",text:"Pick the one that matches your position, or write your own. None is right or wrong."})]);
+   THESES.forEach(function(t,i){w.appendChild(el("button",{class:"opt"+(S.thesis.pick===i?" picked":""),text:t,onclick:function(){S.thesis.pick=i;save();render();}}));});
+   w.appendChild(el("button",{class:"opt"+(S.thesis.pick===3?" picked":""),text:"I will write my own",onclick:function(){S.thesis.pick=3;save();render();}}));
+   if(S.thesis.pick===3)w.appendChild(writeBox(function(){return S.thesis.own;},function(v){S.thesis.own=v;},3));
+   return w;},
+  g:function(){return (S.thesis.pick>=0&&S.thesis.pick<3)||(S.thesis.pick===3&&words(S.thesis.own)>=10)||"Choose or write a thesis.";}},
+ {t:"Rank your paragraphs",r:function(){
+   var w=el("div",{},[el("h2",{text:"Rank the factors"}),el("p",{class:"muted",text:"Your paragraphs follow this order, most important first. Switch on three or four factors. Keep your counter-argument in."})]);
+   S.order.forEach(function(k,i){var on=!!S.on[k];
+    w.appendChild(el("div",{class:"rank"+(on?"":" off")},[el("span",{class:"num",text:on?String(S.order.filter(function(x,j){return j<=i&&S.on[x];}).length):"–"}),
+     el("span",{class:"nm"},[el("span",{class:"tag "+(FACTORS[k].social?"s":"o"),text:FACTORS[k].social?"Social":"Other"}),FACTORS[k].name,k===S.counter?el("span",{class:"small muted",text:"  (your counter-argument)"}):null]),
+     el("button",{class:"btn ghost sm",text:"▲",disabled:i===0,onclick:function(){var o=S.order;o.splice(i-1,0,o.splice(i,1)[0]);save();render();}}),
+     el("button",{class:"btn ghost sm",text:"▼",disabled:i===S.order.length-1,onclick:function(){var o=S.order;o.splice(i+1,0,o.splice(i,1)[0]);save();render();}}),
+     el("button",{class:"btn sm"+(on?"":" ghost"),text:on?"In":"Out",onclick:function(){S.on[k]=!S.on[k];save();render();}})]));});
+   return w;},
+  g:function(){var n=paras().length;if(n<3||n>4)return "Switch on three or four factors.";if(S.counter&&!S.on[S.counter])return "Keep your counter-argument factor in.";return true;}},
+ {t:"Plan each paragraph",r:function(){return planScreen();},
+  g:function(){var ps=paras();for(var i=0;i<ps.length;i++){if(rowStatus(ps[i])!=="ready")return "Get every paragraph to Ready.";}return true;}}
+]},
+/* 8 recall */
+{t:"Recall round",grp:"Stage 2: write",subs:[
+ {t:"Quick-fire",r:function(){return el("div",{},[el("h2",{text:"Recall round: the causes of the First World War"}),el("p",{class:"muted",text:"Warm up your memory before you write. Streaks count."}),quiz("rec",QZ.rec,{title:"First World War",onDone:refreshNav})]);},
+  g:function(){return qdone("rec")||"Finish the recall round.";}}
+]},
+/* 9 write */
+{t:"Write",subs:null},
+/* 10 check */
+{t:"Check",subs:[
+ {t:"Check the essay",r:function(){return checkScreen();},g:function(){return true;}}
+]},
+/* 11 finish */
+{t:"Finish",subs:[
+ {t:"Save and send",r:function(){return finishScreen();},g:function(){return true;}}
+]}
+];
+
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function pick2(){var opts=[
+  ["After the Hundred Days Offensive pushed the German army back, the armistice was signed on 11 November 1918.","This puts events in order, but 'after' only gives the sequence. It does not show why the offensive led to the armistice."],
+  ["Because the war had lasted over four years, soldiers on both sides were exhausted by the autumn of 1918.","This explains something, but not the question: it does not link the military outcome to peace."],
+  ["The Hundred Days Offensive left the German army unable to hold its line, so Ludendorff urged its leaders to seek an armistice.",""],
+  ["The Allies attacked at Amiens on 8 August 1918, and the German army then began a long retreat towards its border.","This describes what happened on the battlefield. It stops before the link to peace."]];
+ var w=el("div");opts.forEach(function(o,i){var b=el("button",{class:"opt"+(S.a.pk===i?(i===2?" right":" wrong"):""),text:o[0],onclick:function(){if(S.a.pk===2)return;S.a.pk=i;if(i===2)hit();else miss();save();render();}});w.appendChild(b);});
+ if(S.a.pk===2)w.appendChild(el("p",{class:"note ok",text:"Yes. It shows how the outcome caused the next step: the army could not hold, so its commander asked for an armistice. That is explaining."}));
+ else if(typeof S.a.pk==="number"&&S.a.pk>=0)w.appendChild(el("p",{class:"note fix",text:opts[S.a.pk][1]+" Try again."}));
+ return w;}
+
+function scale(w){var beam=el("div",{class:"beam"}),lb=el("div",{class:"bowl"}),rb=el("div",{class:"bowl"}),verdict=el("p",{class:"small",style:"text-align:center;margin-top:8px;font-weight:700"});
+ beam.appendChild(el("div",{class:"pan l"},[lb,el("div",{class:"cap",text:"Social"})]));beam.appendChild(el("div",{class:"pan r"},[rb,el("div",{class:"cap",text:"Other factors"})]));
+ var e=el("div",{class:"scale"},[beam,el("div",{class:"post"}),el("div",{class:"base"}),verdict]);
+ function upd(){var s=0,o=0,ns=0,no=0;FK.forEach(function(k){var v=S.w[w][k]===undefined?2:S.w[w][k];if(FACTORS[k].social){s+=v;ns++;}else{o+=v;no++;}});
+  var as=s/ns,ao=o/no;lb.textContent=as.toFixed(1);rb.textContent=ao.toFixed(1);var tilt=Math.max(-14,Math.min(14,(as-ao)*6));beam.style.transform="rotate("+(-tilt)+"deg)";
+  verdict.textContent=Math.abs(as-ao)<.4?"Evenly balanced":(as>ao?"Social factors weigh more":"Other factors weigh more");}
+ upd();return {el:e,upd:upd};}
+
+function paras(){return S.order.filter(function(k){return S.on[k];});}
+function row(k){return S.rows[k]||(S.rows[k]={ts:-1,own:"",facts:[],ct:"",cn:"",ps:""});}
+function rowStatus(k){var r=row(k);var hasTs=(r.ts>=0&&r.ts<3)||(r.ts===3&&words(r.own)>=8);
+ var ev=r.facts.length>=2;
+ var c=!!r.ct&&words(r.cn)>=4;if(hasTs&&ev&&c)return "ready";if(hasTs||r.facts.length||r.ct)return "prog";return "none";}
+var openRow=null;
+function planScreen(){var w=el("div",{},[el("h2",{text:"Plan each paragraph"}),el("p",{class:"muted",text:"Each paragraph needs a topic sentence, at least two pieces of evidence and a link to another factor."})]);
+ var th=S.thesis.pick===3?S.thesis.own:THESES[S.thesis.pick];w.appendChild(el("div",{class:"note",html:"<b>Your thesis:</b> "+esc(th)}));
+ paras().forEach(function(k,i){var st=rowStatus(k);var r=row(k);
+  w.appendChild(el("div",{class:"plan-row"},[el("span",{class:"num",style:"width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800",text:String(i+1)}),
+   el("b",{text:FACTORS[k].name+(k===S.counter?" (counter)":"")}),
+   el("span",{class:"small muted",text:tsText(k)||"No topic sentence yet"}),
+   el("span",{class:"st "+st,text:st==="ready"?"Ready":st==="prog"?"In progress":"Not started"}),
+   el("button",{class:"btn sm"+(openRow===k?"":" ghost"),text:openRow===k?"Close":"Open",onclick:function(){openRow=openRow===k?null:k;render();}})]));
+  if(openRow===k)w.appendChild(rowEditor(k));});
+ return w;}
+function tsText(k){var r=row(k);return r.ts===3?r.own:(r.ts>=0?TS[k][r.ts].t:"");}
+function rowEditor(k){var r=row(k);var card=el("div",{class:"card paper"});
+ card.appendChild(el("span",{class:"label",text:"1. Topic sentence"}));
+ TS[k].forEach(function(o,i){card.appendChild(el("button",{class:"opt"+(r.ts===i?" picked":""),onclick:function(){r.ts=i;save();render();}},[el("div",{text:o.t}),el("div",{class:"small muted",style:"margin-top:4px",text:"You will need to show: "+o.n})]));});
+ card.appendChild(el("button",{class:"opt"+(r.ts===3?" picked":""),text:"I will write my own",onclick:function(){r.ts=3;save();render();}}));
+ if(r.ts===3)card.appendChild(writeBox(function(){return r.own;},function(v){r.own=v;},2));
+ card.appendChild(el("span",{class:"label",style:"margin-top:14px",text:"2. Evidence: at least two facts"}));
+ card.appendChild(el("p",{class:"small muted",text:"A fact can serve more than one factor if you show it from this angle."}));
+ var mine=FACTS.filter(function(f){return f.f===k;}),oth=FACTS.filter(function(f){return f.f!==k;});
+ function fl(list){return list.map(function(f){var c=el("input",{type:"checkbox"});c.checked=r.facts.indexOf(f.id)>=0;
+  c.addEventListener("change",function(){if(c.checked)r.facts.push(f.id);else r.facts=r.facts.filter(function(x){return x!==f.id;});save();render();});
+  return el("label",{class:"chk small"},[c,factLine(f)]);});}
+ card.appendChild(el("div",{},fl(mine)));
+ var more=el("details",{},[el("summary",{class:"small",text:"Facts from other factors"})].concat(fl(oth)));if(r.facts.some(function(id){return FMAP[id].f!==k;}))more.open=true;card.appendChild(more);
+ if(r.facts.length<2)card.appendChild(el("p",{class:"note fix small",text:"Choose at least two facts."}));
+ card.appendChild(el("span",{class:"label",style:"margin-top:14px",text:"3. Link to another factor"}));
+ var seg=el("div",{class:"seg"});[["more","More important than"],["less","Less important than"],["needs","Only worked because of"],["fed","Fed into"]].forEach(function(o){seg.appendChild(el("button",{class:r.ct===o[0]?"on":"",text:o[1],onclick:function(){r.ct=o[0];save();render();}}));});
+ card.appendChild(seg);card.appendChild(el("div",{style:"margin-top:8px"},[writeBox(function(){return r.cn;},function(v){r.cn=v;},2,null,"Which factor, and why? e.g. Nationalism only led to a European war because the alliances...")]));
+ card.appendChild(el("span",{class:"label",style:"margin-top:14px",text:"4. A historian's view (optional)"}));
+ var sel=el("select",{style:"font:inherit;padding:8px;border-radius:8px;border:1.5px solid var(--line);width:100%"});sel.appendChild(el("option",{value:"",text:"None"}));
+ PERSP.forEach(function(p){var o=el("option",{value:p.id,text:p.who+": "+p.lean});if(r.ps===p.id)o.selected=true;sel.appendChild(o);});
+ sel.addEventListener("change",function(){r.ps=sel.value;save();});card.appendChild(sel);
+ card.appendChild(el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn",text:"Done with this paragraph",onclick:function(){if(rowStatus(k)==="ready"){confetti(70);addPts(15);toast("📋 Paragraph planned! +15");openRow=null;render();}else toast("Not ready yet: check all three parts.");}})]));
+ return card;}
+
+/* write step built dynamically */
+function writeSubs(){var subs=[{t:"Introduction",k:"intro"}];paras().forEach(function(k,i){subs.push({t:"Paragraph "+(i+1),k:k});});subs.push({t:"Conclusion",k:"concl"});
+ return subs.map(function(s){return {t:s.t,r:function(){return writeScreen(s.k,s.t);},g:function(){return words(S.wr[s.k])>=(s.k==="intro"||s.k==="concl"?30:80)||"Write a little more first.";}};});}
+function writeScreen(k,title){var side;
+ if(k==="intro"){side=el("div",{class:"side"},[el("b",{text:"Your introduction should"}),el("ul",{},[el("li",{text:"say what you mean by social factors"}),el("li",{text:"name the war and the factors you will weigh"}),el("li",{text:"end with your thesis"})]),el("p",{class:"small",style:"margin-top:8px",html:"<b>Thesis:</b> "+esc(S.thesis.pick===3?S.thesis.own:THESES[S.thesis.pick])})]);}
+ else if(k==="concl"){side=el("div",{class:"side"},[el("b",{text:"Your conclusion should"}),el("ul",{},[el("li",{text:"answer 'to what extent' directly"}),el("li",{text:"say how the factors worked together"}),el("li",{text:"match your thesis. No new evidence."})]),el("p",{class:"small",style:"margin-top:8px",html:"<b>Your sentence from earlier:</b> "+esc(S.one)})]);}
+ else{var r=row(k);var p=PERSP.filter(function(x){return x.id===r.ps;})[0];
+  side=el("div",{class:"side"},[el("b",{text:FACTORS[k].name+": your plan"}),el("p",{class:"small",style:"margin-top:6px",html:"<b>Topic sentence:</b> "+esc(tsText(k))}),
+   el("p",{class:"small",style:"margin:6px 0 2px"},[el("b",{text:"Evidence"})]),el("ul",{class:"small"},r.facts.map(function(id){return el("li",{},[factLine(FMAP[id])]);})),
+   el("p",{class:"small",html:"<b>Link to another factor:</b> "+esc(r.cn)}),p?el("p",{class:"small",html:"<b>View:</b> "+esc(p.who)+". "+esc(p.sum)}):null,
+   el("p",{class:"small muted",text:"Explain what each fact shows about the question. Do not just list them."})]);}
+ var fbBox=el("div");
+ return el("div",{class:"wgrid"},[el("div",{},[el("h2",{text:title}),timer(k==="intro"||k==="concl"?5:10),
+  writeBox(function(){return S.wr[k];},function(v){S.wr[k]=v;},14,k==="intro"||k==="concl"?"80 to 130 words":"200 to 280 words"),
+  el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn",text:"Check and finish this part",onclick:function(){fbBox.innerHTML="";fbBox.appendChild(autoCheck(S.wr[k]||"",k!=="intro"));
+   var key="w_"+k;if(!S.done[key]&&words(S.wr[k])>=(k==="intro"||k==="concl"?30:80)){S.done[key]=1;confetti(110);addPts(25);toast("🏁 "+title+" done! +25");save();refreshNav();}}})]),fbBox]),side]);}
+
+var RX={W:/1914|first world war|great war|franz ferdinand|sarajevo|serbia|schlieffen|kaiser|austria|alsace|blank cheque|dreadnought|pan-?slav|black hand|belgium|moroccan|tirpitz|moltke|19\d\d|18\d\d/i,
+ L:/because|led to|which meant|so that|as a result|combined|together with|without|only because|fed|made it|turned|meant that/i,
+ J2:/most important|more important|less important|decisive|to a (large|limited|great|significant|certain) extent|outweigh|mattered more|main cause|more significant|less significant/i,
+ Q:/social|nationalis|racial|\brace\b|ideolog|militaris|darwin/i};
+function checks(t){return {w:RX.W.test(t),l:RX.L.test(t),jd:RX.J2.test(t),q:RX.Q.test(t),n:words(t)};}
+function autoCheck(t,full){var r=checks(t);var items=[
+ [r.w,"Specific evidence",r.w?"You use specific evidence: names, places or dates.":"Add specific evidence: a name, a place or a date."],
+ [r.l,"Links between factors",r.l?"You show how causes work together, with words like 'because' or 'led to'.":"Show how this factor worked with another: 'because', 'led to', 'only because'."],
+ [r.q,"Focus on the question",r.q?"You keep social factors in view.":"Bring it back to social factors and the question."]];
+ if(full)items.push([r.jd,"Judgement",r.jd?"You make a judgement about importance.":"Say how important this was: 'more important than', 'decisive', 'to a limited extent'."]);
+ var ok=items.every(function(x){return x[0];});
+ var fb=el("div",{class:"fb"},[el("h3",{text:ok?"Strong: all the key parts are there":"Strengthen it"})]);
+ items.forEach(function(x){fb.appendChild(el("div",{class:"fitem"},[el("span",{class:"t "+(x[0]?"ok":"fix"),text:x[0]?"✓":"Fix"}),el("span",{},[el("b",{text:x[1]+": "}),x[2]])]));});
+ fb.appendChild(el("p",{class:"small",style:"margin-top:10px;color:#cfd6e6",text:"This checks for signs of these features, not their quality. Reread to be sure."}));
+ return fb;}
+
+function fullEssay(){var out=[];if(S.wr.intro)out.push(S.wr.intro);paras().forEach(function(k){if(S.wr[k])out.push(S.wr[k]);});if(S.wr.concl)out.push(S.wr.concl);return out.join("\n\n");}
+function checkScreen(){var items=["Every paragraph starts with an argument, not a story.","Every paragraph uses at least two pieces of specific evidence.","Every paragraph shows how its factor worked with another factor.","I explain what each piece of evidence shows about social factors.","My paragraphs follow my ranking, most important first.","I answer my counter-argument and say why my judgement still holds.","My conclusion matches my thesis."];
+ S.chk=S.chk||[];
+ var list=el("div",{},items.map(function(t,i){var c=el("input",{type:"checkbox"});c.checked=!!S.chk[i];c.addEventListener("change",function(){S.chk[i]=c.checked;save();if(S.chk.filter(Boolean).length===items.length){confetti(150);toast("🌟 Every box ticked!");}});return el("label",{class:"chk"},[c,el("span",{text:t})]);}));
+ var bands=el("div",{class:"ladder"},BAND_B.map(function(b){return el("div",{},[el("b",{text:b[0]+": "}),b[1]]);}));
+ return el("div",{},[el("h2",{text:"Check your Part (b)"}),el("div",{class:"grid2"},[el("div",{class:"card"},[el("span",{class:"label",text:"Reread your essay, then tick what is true"}),list,
+   el("p",{class:"note small",text:"Find one sentence that tells the story. Rewrite it so it explains why that event matters for the question."})]),
+  el("div",{class:"card"},[el("span",{class:"label",text:"The Part (b) markband, in plain words"}),bands])]),
+  el("div",{class:"card"},[el("span",{class:"label",text:"Your essay"}),el("div",{class:"essay",text:fullEssay()||"(nothing written yet)"})])]);}
+
+function exportText(){var th=S.thesis.pick===3?S.thesis.own:(THESES[S.thesis.pick]||"");
+ return ["Paper 2, Section B: social factors and the causes of conflict","","Part (a) [4 marks]",QA,"",S.a.ans||"(no answer)","","One-sentence answer",S.one||"(none)","","Essay in a paragraph",S.eip||"(none)","","Part (b) [15 marks]",QB,"","Thesis: "+th,"",fullEssay()||"(no essay)"].join("\n");}
+function finishScreen(){setTimeout(function(){confetti(220);},150);
+ var done=["warm","eval","cls","views","rec"].filter(qdone).length;
+ var ta=el("textarea",{rows:16,readonly:true});ta.value=exportText();
+ return el("div",{},[el("h1",{text:"🎉 You did it"}),el("div",{class:"stats",style:"margin-bottom:18px"},[
+   el("div",{class:"stat"},[el("b",{text:String(S.pts)}),"points"]),el("div",{class:"stat"},[el("b",{text:String(S.best)}),"best streak"]),
+   el("div",{class:"stat"},[el("b",{text:String(words(S.a.ans)+words(fullEssay()))}),"words written"]),el("div",{class:"stat"},[el("b",{text:done+"/5"}),"quiz rounds"])]),
+  el("div",{class:"card"},[el("span",{class:"label",text:"Send your work to your teacher"}),el("p",{class:"muted",text:"Copy it, paste it into a message or document, and send it."}),ta,
+   el("div",{class:"nextrow"},[el("button",{class:"btn",text:"Copy everything",onclick:function(){var t=exportText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("📋 Copied!");},function(){ta.select();try{document.execCommand("copy");toast("📋 Copied!");}catch(e){toast("Select the text and copy it.");}});}})])]),
+  el("div",{class:"nextrow"},[el("button",{class:"btn ghost sm",text:"Start again (clears everything)",onclick:function(){if(confirmReset()){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}}}),el("span")])]);}
+var resetArmed=false;function confirmReset(){if(resetArmed)return true;resetArmed=true;toast("Click again to clear all your work.");setTimeout(function(){resetArmed=false;},3000);return false;}
+
+/* ============ NAV + RENDER ============ */
+function subsOf(i){return STEPS[i].subs===null?writeSubs():STEPS[i].subs;}
+function stepDone(i){var subs=subsOf(i);for(var j=0;j<subs.length;j++){if(subs[j].g()!==true)return false;}return true;}
+var PREVIEW=true;
+function unlocked(i){if(PREVIEW)return true;for(var j=0;j<i;j++){if(!stepDone(j))return false;}return true;}
+function refreshNav(){var r=document.querySelector(".rail");if(!r)return;r.replaceWith(rail());var h=document.querySelector(".main > .nextrow .gatehint");if(h&&S.step>=0){var sb=subsOf(S.step)[S.sub];if(sb&&sb.g()===true)h.textContent="";}}
+function rail(){var r=el("nav",{class:"rail"});STEPS.forEach(function(s,i){if(s.grp)r.appendChild(el("div",{class:"grp",text:s.grp}));
+ var u=unlocked(i),d=u&&stepDone(i)&&(!!S.done["s"+i]||S.step>i);
+ r.appendChild(el("button",{class:(S.step===i?"on ":"")+(d?"done ":"")+(u?"":"locked"),onclick:function(){S.step=i;S.sub=0;save();render();}},[el("span",{class:"dot",text:d?"✓":String(i+1)}),s.t]));});
+ return r;}
+function render(){var app=document.getElementById("app");app.innerHTML="";hud();
+ if(S.step<0){app.appendChild(el("div",{class:"start"},[el("div",{class:"card"},[el("span",{class:"label",text:"Paper 2 · Section B · Conflict"}),el("h1",{text:"Social factors and the causes of conflict"}),
+   el("p",{class:"muted",text:"Answer both parts."}),qstrip("Part (a) · 4 marks",QA),qstrip("Part (b) · 15 marks",QB),
+   el("div",{class:"nextrow"},[el("span"),el("button",{class:"btn",text:S.pts?"Carry on":"Start",onclick:function(){S.step=Math.max(0,S.lastStep||0);S.sub=S.lastSub||0;save();render();}})])])]));return;}
+ var st=STEPS[S.step],subs=subsOf(S.step);if(S.sub>=subs.length)S.sub=subs.length-1;if(S.sub<0)S.sub=0;S.lastStep=S.step;S.lastSub=S.sub;save();
+ var main=el("main",{class:"main"});
+ var tabs=el("div",{class:"subtabs"});subs.forEach(function(s,j){tabs.appendChild(el("span",{class:j===S.sub?"on":(s.g()===true?"ok":""),text:(j+1)+". "+s.t}));});
+ if(subs.length>1)main.appendChild(tabs);
+ main.appendChild(subs[S.sub].r());
+ var g=subs[S.sub].g();var hint=el("span",{class:"gatehint",text:g===true?"":"Not done yet: "+g.charAt(0).toLowerCase()+g.slice(1)+" You can still move on."});
+ var back=el("button",{class:"btn ghost",text:"Back",onclick:function(){if(S.sub>0)S.sub--;else if(S.step>0){S.step--;S.sub=subsOf(S.step).length-1;}else S.step=-1;save();render();scrollTo(0,0);}});
+ var next=el("button",{class:"btn",text:(S.step===STEPS.length-1&&S.sub===subs.length-1)?"":"Next",onclick:function(){var gg=subs[S.sub].g();if(gg!==true&&!PREVIEW){hint.textContent=gg;toast(gg);return;}
+   if(S.sub<subs.length-1)S.sub++;else if(S.step<STEPS.length-1){var key="s"+S.step;if(!S.done[key]){S.done[key]=1;addPts(20);confetti(100);toast("✅ "+st.t+" complete! +20");}S.step++;S.sub=0;}save();render();scrollTo(0,0);}});
+ if(S.step===STEPS.length-1&&S.sub===subs.length-1)next.style.display="none";
+ main.appendChild(el("div",{class:"nextrow"},[back,hint,next]));
+ app.appendChild(el("div",{class:"layout"},[rail(),main]));}
+render();
+</script>
+</body>
+</html>
